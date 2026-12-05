@@ -1,6 +1,21 @@
-bin/
-obj/
+# Visual Studio / .NET build artifacts
 .vs/
 *.user
-appsettings.Development.json
+*.suo
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+*.log
+
+# Secrets and local-only configuration (do not commit)
+.env
+.env.*
 secrets.json
+appsettings.Development.json
+
+# Local test results and database files
+Testing/TestResults/
+*.mdf
+*.ldf
