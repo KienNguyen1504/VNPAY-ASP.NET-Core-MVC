@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="VnPayMvc.Web/VnPayMvc.Web.csproj" />
-  <Project Path="VnPayMvc.Tests/VnPayMvc.Tests.csproj" />
-</Solution>
