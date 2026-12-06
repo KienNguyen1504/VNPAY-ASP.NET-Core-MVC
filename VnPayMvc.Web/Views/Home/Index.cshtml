@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+<section class="hero">
+    <h1>Mua hàng và thanh toán thử qua VNPAY Sandbox</h1>
+    <p class="lead">
+        DemoStore là website mẫu cho đồ án: tạo đơn, chuyển sang VNPAY Sandbox, rồi chờ thông báo IPN phía máy chủ để xác minh kết quả
+        trước khi báo đã thanh toán.
+    </p>
+    <a class="btn btn-primary btn-lg" asp-controller="Products" asp-action="Index">Xem sản phẩm</a>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4 mb-3">Quy trình một lần thanh toán</h2>
+    <ol class="flow">
+        <li><h3>Chọn sản phẩm</h3><p>Danh sách và giá được đọc từ cơ sở dữ liệu.</p></li>
+        <li><h3>Đồng ý hoặc từ chối</h3><p>Chỉ xem trước thì chưa lưu DB. Bấm đồng ý mới tạo Order Pending; từ chối sẽ không tạo đơn.</p></li>
+        <li><h3>Thanh toán trên VNPAY</h3><p>Người mua được chuyển sang VNPAY Sandbox, dùng thẻ thử nghiệm.</p></li>
+        <li><h3>Xác minh cả hai chiều</h3><p>IPN hợp lệ mới chuyển Paid, Failed hoặc Cancelled; trở về trước IPN vẫn Pending.</p></li>
+    </ol>
+</section>

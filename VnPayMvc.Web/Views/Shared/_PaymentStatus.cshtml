@@ -1,0 +1,12 @@
+@model string
+@* Nhãn trạng thái dùng chung. Truyền: "Pending" | "Success" | "Failed". Trạng thái phải lấy từ database. *@
+@{
+    var (css, text) = (Model ?? "").Trim().ToLowerInvariant() switch
+    {
+        "success" => ("status-success", "Thanh toán thành công"),
+        "failed" => ("status-failed", "Thanh toán thất bại"),
+        "cancelled" => ("status-cancelled", "Khách đã hủy – chưa thanh toán"),
+        _ => ("status-pending", "Đang chờ xác nhận")
+    };
+}
+<span class="status @css">@text</span>

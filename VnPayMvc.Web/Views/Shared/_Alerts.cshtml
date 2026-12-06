@@ -1,0 +1,17 @@
+@* Thông báo một lần: gán TempData["Success" | "Error" | "Warning" | "Info"] rồi RedirectToAction. *@
+@{
+    var kinds = new[]
+    {
+        (Key: "Success", Css: "alert-success"),
+        (Key: "Error", Css: "alert-danger"),
+        (Key: "Warning", Css: "alert-warning"),
+        (Key: "Info", Css: "alert-info")
+    };
+}
+@foreach (var k in kinds)
+{
+    if (TempData[k.Key] is string message && !string.IsNullOrWhiteSpace(message))
+    {
+        <div class="alert @k.Css mb-4" role="@(k.Key == "Error" ? "alert" : "status")">@message</div>
+    }
+}
