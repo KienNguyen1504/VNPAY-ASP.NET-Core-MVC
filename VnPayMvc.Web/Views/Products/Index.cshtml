@@ -1,0 +1,37 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+<h1 class="h3 mb-1">Sản phẩm</h1>
+<p class="text-muted mb-4">Chọn sản phẩm để <strong>xem trước đơn</strong>. Chỉ khi bạn nhấn “Đồng ý tạo đơn” thì hệ thống mới lưu Order vào cơ sở dữ liệu.</p>
+
+@if (!Model.Any())
+{
+    <div class="panel text-center text-muted">Hiện chưa có sản phẩm nào.</div>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var product in Model)
+        {
+            <div class="product-card panel">
+                <div class="product-img">
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" loading="lazy" />
+                    }
+                </div>
+                <div class="product-body">
+                    <h3 class="product-name">@product.Name</h3>
+                    <p class="product-desc">@product.Description</p>
+                    <div class="product-price">@product.Price.ToVnd()</div>
+                </div>
+                <form asp-controller="Order" asp-action="Preview" method="get">
+                    <input type="hidden" name="productId" value="@product.Id" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn btn-primary w-100">Xem và xác nhận mua</button>
+                </form>
+            </div>
+        }
+    </div>
+}

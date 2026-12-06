@@ -1,0 +1,28 @@
+name: Build and unit tests (.NET 10)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore VnPayMvc.slnx
+      - name: Build
+        run: dotnet build VnPayMvc.slnx --no-restore --configuration Release
+      - name: Run unit tests
+        run: dotnet test VnPayMvc.slnx --no-build --configuration Release --logger "trx;LogFileName=UnitTests.trx" --results-directory TestResults
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-test-results
+          path: TestResults/*.trx
+          if-no-files-found: warn
