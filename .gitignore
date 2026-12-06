@@ -1,4 +1,3 @@
-# Visual Studio / .NET build artifacts
 .vs/
 *.user
 *.suo
@@ -8,14 +7,12 @@ obj/
 [Rr]elease/
 *.nupkg
 *.log
-
-# Secrets and local-only configuration (do not commit)
+# Secrets - KHÔNG commit
 .env
 .env.*
 secrets.json
-appsettings.Development.json
 
-# Local test results and database files
+# Local test reports and optional local database files
 Testing/TestResults/
 *.mdf
 *.ldf
