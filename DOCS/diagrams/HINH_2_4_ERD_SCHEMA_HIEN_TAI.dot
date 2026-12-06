@@ -1,0 +1,46 @@
+digraph DemoStoreERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.22", nodesep="0.5", ranksep="0.85", splines=polyline,
+         label="DemoStore - SCHEMA HIỆN TẠI (3 BẢNG)", labelloc=t, fontsize=20, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [color="#394959", fontname="DejaVu Sans", fontsize=11, arrowsize=0.7];
+  Product [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#444444">
+    <TR><TD BGCOLOR="#f3f3f3" COLSPAN="2"><B>Products</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK Id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT">Name</TD><TD ALIGN="LEFT">nvarchar(200) NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">Description</TD><TD ALIGN="LEFT">nvarchar(500) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">Price</TD><TD ALIGN="LEFT">decimal(18,2)</TD></TR>
+    <TR><TD ALIGN="LEFT">ImageUrl</TD><TD ALIGN="LEFT">nvarchar(255) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">IsActive</TD><TD ALIGN="LEFT">bit</TD></TR>
+    <TR><TD ALIGN="LEFT">CreatedAt</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    </TABLE>>];
+  Order [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#444444">
+    <TR><TD BGCOLOR="#f3f3f3" COLSPAN="2"><B>Orders</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK Id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UK OrderCode</B></TD><TD ALIGN="LEFT">nvarchar(32) NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK ProductId</B></TD><TD ALIGN="LEFT">int NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">Quantity</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT">TotalAmount</TD><TD ALIGN="LEFT">decimal(18,2)</TD></TR>
+    <TR><TD ALIGN="LEFT">Status</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT">CreatedAt</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    <TR><TD ALIGN="LEFT">PaidAt</TD><TD ALIGN="LEFT">datetime2 NULL</TD></TR>
+    </TABLE>>];
+  Payment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#444444">
+    <TR><TD BGCOLOR="#f3f3f3" COLSPAN="2"><B>Payments</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK Id</B></TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK OrderId</B></TD><TD ALIGN="LEFT">int NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UK TxnRef</B></TD><TD ALIGN="LEFT">nvarchar(64) NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">Amount</TD><TD ALIGN="LEFT">decimal(18,2)</TD></TR>
+    <TR><TD ALIGN="LEFT">Status</TD><TD ALIGN="LEFT">int</TD></TR>
+    <TR><TD ALIGN="LEFT">BankCode</TD><TD ALIGN="LEFT">nvarchar(20) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">TransactionNo</TD><TD ALIGN="LEFT">nvarchar(30) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">ResponseCode</TD><TD ALIGN="LEFT">nvarchar(5) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">TransactionStatus</TD><TD ALIGN="LEFT">nvarchar(5) NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">CreatedAt</TD><TD ALIGN="LEFT">datetime2</TD></TR>
+    <TR><TD ALIGN="LEFT">PaidAt</TD><TD ALIGN="LEFT">datetime2 NULL</TD></TR>
+    </TABLE>>];
+  Product -> Order [label="1 : N   (ProductId)\nON DELETE RESTRICT", dir=forward, arrowhead=vee, minlen=2];
+  Order -> Payment [label="1 : N   (OrderId)\nON DELETE CASCADE", dir=forward, arrowhead=vee, minlen=2];
+}
